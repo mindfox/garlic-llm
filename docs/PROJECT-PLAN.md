@@ -79,3 +79,52 @@ Maintain one `docs/UPSTREAM-STATUS.md` ledger. One short-lived task branch at a 
 ## Explicit runtime decision
 
 No headless mode. Garlic remains an interactive foreground PS4 application. The API is a network interface to that running app, not a separate inference daemon. LLM/STT/TTS share GPU, context and memory; do not promise independent concurrent workloads.
+
+
+## Profile-based integration experiment — owner-approved direction (2026-11-28)
+
+The owner wants us to test whether upstream PRs #21, #24 and #25 can be reconciled in one Garlic application using runtime-selectable resource profiles. This authorizes an experiment in the Mindfox fork only; it does not authorize pushing to upstream or merging other contributors' PRs.
+
+### Product model
+Treat three concerns separately:
+1. **Inference backend/model:** Qwen / Maple / future compatible engines.
+2. **Resource profile:** voice enabled, maximum-context, or user-selected combinations.
+3. **Execution role:** standalone, cluster head, or cluster worker.
+
+Initial profile candidates:
+- `voice`: Qwen + Parakeet + Chatterbox, standard supported context.
+- `max-context`: speech disabled, context selected only after the engine/shader allocation is validated against available GPU memory.
+- `cluster-head` / `cluster-worker`: PR #21's distributed role, selected at startup; workers do not return to the normal chat loop in the current contribution.
+- `custom`: later, explicit compatible feature selections. Do not promise arbitrary combinations until tested.
+
+The first prototype should select a profile at startup. Live switching between profiles is a later gate after safe teardown/reinitialization has been proven. This keeps the first test bounded while exercising the intended shared application architecture.
+
+### Source facts that shape the prototype
+- PR #24's `engine_unload(Engine*)` releases the **whole** engine: GPU direct-memory block, flexible Parakeet weights, model/ASR/T3/S3 heaps and file descriptors. Its existing model switch calls this full teardown and then reloads the selected model. It is a useful foundation for model changes, but it is not a speech-only unload API.
+- PR #24's Parakeet initialization allocates GPU work buffers via the engine's shared bump allocator (`gpu_alloc`) and may map the Parakeet model weights in flexible system memory. Chatterbox S3Gen borrows Parakeet's idle scratch workspace and part of the LLM KV/context allocation. Releasing only a code module would not reclaim these allocations.
+- A safe speech-off profile must conditionally skip Parakeet/T3/S3 initialization and disable the corresponding UI/API actions. If live speech unload is pursued, implement explicit speech ownership/teardown and prove that GPU allocations can be reclaimed without invalidating the LLM allocator, TTS borrowed context, in-flight GPU work or other users of the shared buffers.
+- PR #25's 32K claim requires independent source/build/device validation. Context size is constrained by the actual KV/cache layout and shader compile-time dimensions, not merely a UI setting. Do not advertise 32K until both engine and kernels allocate/address the same validated sequence length and a real PS4 test passes.
+- PR #21's own `docs/CLUSTER.md` says the code has **not run on PS4 hardware**. Its first hardware milestone is a two-console 9B split where replies match a single-console reference. The worker profile is a distinct boot role, not merely another feature toggle inside an already-running chat loop.
+
+### Integration order (single experimental branch, fork only)
+1. Establish baseline v1.20 build and tests. Fix and verify the dedicated Garlic runner/toolchain first; do not count the container-image build as a Garlic application build.
+2. Use PR #24 as the initial integration base because it carries API/tool protocol, Maple, model manager and full engine teardown. Preserve its provenance and tests; do not claim its author-reported PS4 tests as our own.
+3. Add a startup profile descriptor/configuration and conditionally initialize the speech subsystem. Keep model/backend selection independent. First demonstrate voice profile and max-context profile startup and correct feature availability.
+4. Port PR #25's context/model-directory work selectively into the PR #24 engine, resolving changed engine/shader assumptions rather than transplanting the wholesale engine/UI rewrite. Verify the real compiled shader sequence limits, KV layout, allocator sizing and measured direct/flexible memory.
+5. Port PR #21's cluster layer-sharding/network hooks as a separate execution role after the engine interface is stable. Preserve its host protocol/shard tests, but treat PS4 two-console M1 as an unpassed hardware gate until actually run.
+6. Only then attempt live profile changes, speech unload/reload and dynamic module loading.
+
+### Dynamic module loading research backlog — explicitly retained
+Investigate PS4 homebrew dynamic module loading/unloading (e.g. separate SPRX modules loaded by the application) as a future experiment. Determine the supported OpenOrbis/GoldHEN loading contract, relocation/import requirements, module lifetime/thread callbacks and safe unload semantics. Measure whether it actually reduces resident code memory and whether GPU/model resources are separately released. **Do not discard this idea, but do not make SPRX modularization a prerequisite for the first profile prototype.** Start with internal subsystem lifecycle APIs; use separately loaded modules only if the PS4 experiment shows a practical benefit.
+
+### Acceptance gates
+- Host tests and deterministic memory-accounting tests for profile parsing and supported combinations.
+- Build a single PKG containing the integrated code; confirm profile selection and unavailable features are accurately exposed.
+- On real PS4, record direct memory, flexible memory, GPU allocations, model/context size, boot/load failures, tokens/s and stable repeated load/unload cycles for each profile.
+- For speech-off: show the speech models/workspaces are genuinely absent/released and that the chosen context fits; then verify full-context prompts beyond the old limit.
+- For speech-on: verify real Parakeet transcription and Chatterbox audio after initializing the voice profile.
+- For cluster: two-console 9B output equivalence first, then larger model profiles. Do not claim cluster functionality based on host stubs.
+- No headless mode. The foreground PS4 application remains the user-facing app; inference is serialized around actual shared hardware resources.
+
+### Expected difficulty
+Profiles make the **resulting product** cleaner than maintaining three permanent divergent builds, but do not make the source integration a trivial merge. The PRs replace overlapping portions of the same engine, API and UI. Expect a deliberate adapter/lifecycle refactor and staged cherry-pick/porting work, not an automatic merge. First deliver the profile startup proof, then add 32K and cluster as separate gates.
