@@ -134,8 +134,9 @@ Profiles make the **resulting product** cleaner than maintaining three permanent
 
 - GitHub Issues were enabled using owner-authorized authenticated `gh` on OMV; API read-back confirms `has_issues=true`.
 - Created [M0 tracker provisioning Issue #2](https://github.com/mindfox/garlic-llm/issues/2).
-- Projects v2 provisioning is blocked because the existing OMV `gh` OAuth token lacks `read:project` (and corresponding project write authorization). The GitHub connector has no Projects v2 creation action. No board exists yet.
-- The OMV control command was restored to its baseline after execution. No project implementation has started; M0 remains unaccepted.
+- The OMV `gh` credential was refreshed to include `project`; GraphQL read/write operations succeeded.
+- Created [Garlic LLM Engineering — Project #1](https://github.com/users/mindfox/projects/1), linked the fork, configured Work type/Priority/Acceptance/Upstream overlap fields and seven Status options, and added M0 setup Issue #2 to the board.
+- The OMV control command was restored to its baseline. No Garlic implementation has started; M0 remains unaccepted pending templates, task hierarchy, view validation and M0 acceptance packet.
 
 ## Project management commitments — owner-confirmed 2026-11-28
 
