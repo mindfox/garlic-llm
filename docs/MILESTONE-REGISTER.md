@@ -4,7 +4,7 @@ Status: proposed; M0 must be accepted before any implementation milestone is rel
 
 | Milestone | Objective | Dependencies | Exit evidence | Status |
 |---|---|---|---|---|
-| M0 Governance & project controls | Provision GitHub tracker and approve charter, templates, gates and serial process | Owner decisions confirmed | Issues enabled, Project v2 board verified, project docs/ADR/issue templates present, M0 acceptance record | Proposed |
+| M0 Governance & project controls | Provision GitHub tracker and approve charter, templates, gates and serial process | Owner decisions confirmed | Issues enabled, Project v2 board verified, project docs/ADR/issue templates present, M0 acceptance record | In progress — Issues enabled; Projects v2 blocked by missing `read:project` authorization. See [Issue #2](https://github.com/mindfox/garlic-llm/issues/2). |
 | M1 Reproducible baseline | Build exact upstream-aligned baseline | M0 | Reproducible build, host test report, PKG SHA-256, real PS4 launch/health evidence, toolchain record | Not started |
 | M2 Profile startup prototype | Demonstrate voice and speech-disabled/max-context startup profiles | M1; upstream architecture coordination | One PKG; both profiles launch; real memory allocations and actual context measured; speech works in voice profile | Not started |
 | M3 Model/context integration | Integrate accepted model directory, model switching and context capability | M2; PR #24/#25 reconciliation | Qwen/Maple tests, validated shader/cache dimensions, memory and real long-context evidence | Not started |
