@@ -34,3 +34,8 @@ Garlic remains a foreground PS4 app. Headless operation is out of scope. Tool ca
 The project uses the **Garlic LLM Upstream Watch** recurring read-only monitor. It reviews issues, PRs and reviews, issue/review comments, Discussions where enabled, releases, relevant commits/branches/tags, and meaningful maintainer/contributor activity. It reports meaningful changes with source links and recommended next steps; it never comments, merges, changes settings, pushes code or releases automatically.
 
 Even with monitoring enabled, agents must re-check upstream at the start of a substantive task and immediately before implementation/PR submission. Monitoring is a warning system, not a replacement for exact synchronization and reading current diffs.
+
+
+## Execution management gates
+
+All contributions are tracked as GitHub Issues and grouped in the Garlic LLM Engineering GitHub Projects v2 board. Every Issue has a parent milestone, dependencies, DoR and explicit acceptance evidence. One implementation Issue/branch is active at a time. A task is not accepted until exact-revision tests, self-review, documentation, handoff and cleanup evidence meet the applicable criteria. See `PROJECT-GOVERNANCE.md` and `QUALITY-AND-ACCEPTANCE.md`.

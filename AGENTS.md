@@ -7,3 +7,8 @@ This is a contribution fork, not a parallel product. Upstream `leonardo-alegria/
 Runtime constraints: foreground PS4 application only; headless mode out of scope; no assumptions of concurrent unrelated workloads; preserve native GPU inference; tool calls are proposals for trusted external clients, never arbitrary PS4 command execution; serialize LLM/STT/TTS per shared GPU/context resources. Preserve GPL-3.0 and all separate model/asset licence notices.
 
 Use only the repository-scoped `garlic-llm-ci-01` runner, requiring labels `garlic-llm`, `ps4-homebrew`, `openorbis`. Reject external-fork PRs before running on the persistent runner. No Docker socket, privileged mode or host dependency installs. Never use the owner's personal Chrome/Browser connector. Synthetic tests do not prove real PS4 behavior.
+
+
+## Project management
+
+Follow `docs/PROJECT-GOVERNANCE.md`, `docs/MILESTONE-REGISTER.md`, `docs/QUALITY-AND-ACCEPTANCE.md`, and `docs/HANDOFF-PROTOCOL.md`. Owner decisions: GitHub Issues + Projects v2, serial implementation (one active branch/task), strict milestone acceptance. Do not begin implementation until M0 governance setup is Accepted. GitHub board setup is pending; Issues are currently disabled. Every executable task must have an Issue, DoR, dependencies and testable acceptance criteria. Every handoff must use the handoff template. Strict acceptance requires exact revision evidence; see `docs/QUALITY-AND-ACCEPTANCE.md`.

@@ -128,3 +128,12 @@ Investigate PS4 homebrew dynamic module loading/unloading (e.g. separate SPRX mo
 
 ### Expected difficulty
 Profiles make the **resulting product** cleaner than maintaining three permanent divergent builds, but do not make the source integration a trivial merge. The PRs replace overlapping portions of the same engine, API and UI. Expect a deliberate adapter/lifecycle refactor and staged cherry-pick/porting work, not an automatic merge. First deliver the profile startup proof, then add 32K and cluster as separate gates.
+
+
+## Project management commitments — owner-confirmed 2026-11-28
+
+- Tracker: GitHub Issues + Projects v2. GitHub Issues are the task source of truth; Project v2 is the operational board. Do not create a parallel Markdown Kanban.
+- Branching: serial implementation, at most one active implementation task/branch. Read-only research and monitoring can continue independently.
+- Acceptance: strict, with mandatory milestone exit gates. Dependent milestones remain blocked until prerequisite acceptance is evidenced.
+- M0 governance/setup must be accepted before M1 or implementation begins. The fork currently has Issues disabled and the Projects v2 board has not been provisioned; this is explicitly outstanding.
+- See `PROJECT-GOVERNANCE.md`, `MILESTONE-REGISTER.md`, `QUALITY-AND-ACCEPTANCE.md`, and `HANDOFF-PROTOCOL.md` for operational rules.
