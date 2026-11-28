@@ -12,3 +12,5 @@ Use only the repository-scoped `garlic-llm-ci-01` runner, requiring labels `garl
 ## Project management
 
 Follow `docs/PROJECT-GOVERNANCE.md`, `docs/MILESTONE-REGISTER.md`, `docs/QUALITY-AND-ACCEPTANCE.md`, and `docs/HANDOFF-PROTOCOL.md`. Owner decisions: GitHub Issues + Projects v2, serial implementation (one active branch/task), strict milestone acceptance. Do not begin implementation until M0 governance setup is Accepted. GitHub board setup is pending; Issues are currently disabled. Every executable task must have an Issue, DoR, dependencies and testable acceptance criteria. Every handoff must use the handoff template. Strict acceptance requires exact revision evidence; see `docs/QUALITY-AND-ACCEPTANCE.md`.
+
+GitHub operations: use the GitHub connector where suitable; when it lacks an operation or access/budget is constrained, use the owner-authorized authenticated `gh` CLI through the CI runner. Inspect before changes, keep credentials out of logs, verify mutations by reading back authoritative state, and record evidence. This fallback never bypasses governance or acceptance gates.
