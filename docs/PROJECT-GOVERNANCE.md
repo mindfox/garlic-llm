@@ -41,7 +41,7 @@ The Mindfox fork is a clean contribution workspace, not a competing product. The
 - Decisions that change scope or architecture are ADRs linked from the task; comments alone are not the durable decision record.
 - Do not maintain a parallel Markdown Kanban board.
 
-**Setup prerequisite:** this repository currently has GitHub Issues disabled. The connector does not expose Projects v2 creation. Before treating the board as operational, enable Issues on the fork and create one user-owned GitHub Project v2 named `Garlic LLM Engineering`, then link the repository. Use the authorized `gh` CLI or GitHub UI for Project v2 setup; verify the actual resulting project URL/fields before declaring setup complete. No project board is claimed to exist yet.
+**Setup status (2026-11-28):** GitHub Issues have been enabled on the fork through the owner-authorized authenticated `gh` CLI on OMV; GitHub API read-back confirms `has_issues=true`. The GitHub connector does not expose Projects v2 creation. The OMV `gh` 2.23.0 identity has repository-admin permission but its OAuth token scopes are `gist, read:org, repo, workflow`; a read-only Projects v2 GraphQL query failed with `INSUFFICIENT_SCOPES` because `read:project` is missing. Project creation/editing needs appropriate project authorization. Track this as [M0 tracker provisioning, Issue #2](https://github.com/mindfox/garlic-llm/issues/2). Obtain the least-privileged required scope, then create exactly one user-owned Project v2 named `Garlic LLM Engineering`, link the repository, configure fields/views and verify by read-back. **No board exists yet.**
 
 ### 3.2 Board fields
 Required fields:
