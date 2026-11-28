@@ -158,11 +158,7 @@ See `PROJECT-PLAN.md` and `MILESTONE-REGISTER.md`. The current planned order is 
 
 ## 12. Current setup status
 
-- Owner decisions (GitHub tracking, serial development, strict acceptance): confirmed 2026-11-28.
-- GitHub Issues: currently disabled on the fork.
-- GitHub Projects v2 board: not yet created; no direct Projects v2 creation action is available in the connected GitHub toolset.
-- Therefore, the management system is **proposed but not operationally provisioned**. Do not move tasks to Ready or start implementation until M0 setup is accepted.
-
+The authoritative operational checkpoint is [Issue #2](https://github.com/mindfox/garlic-llm/issues/2). See section 3.1 for the verified provisioning baseline. M0 remains unaccepted; no implementation task is Ready.
 
 ## Authenticated GitHub CLI fallback
 
