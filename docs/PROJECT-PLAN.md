@@ -130,6 +130,13 @@ Investigate PS4 homebrew dynamic module loading/unloading (e.g. separate SPRX mo
 Profiles make the **resulting product** cleaner than maintaining three permanent divergent builds, but do not make the source integration a trivial merge. The PRs replace overlapping portions of the same engine, API and UI. Expect a deliberate adapter/lifecycle refactor and staged cherry-pick/porting work, not an automatic merge. First deliver the profile startup proof, then add 32K and cluster as separate gates.
 
 
+## M0 tracker execution update — 2026-11-28
+
+- GitHub Issues were enabled using owner-authorized authenticated `gh` on OMV; API read-back confirms `has_issues=true`.
+- Created [M0 tracker provisioning Issue #2](https://github.com/mindfox/garlic-llm/issues/2).
+- Projects v2 provisioning is blocked because the existing OMV `gh` OAuth token lacks `read:project` (and corresponding project write authorization). The GitHub connector has no Projects v2 creation action. No board exists yet.
+- The OMV control command was restored to its baseline after execution. No project implementation has started; M0 remains unaccepted.
+
 ## Project management commitments — owner-confirmed 2026-11-28
 
 - Tracker: GitHub Issues + Projects v2. GitHub Issues are the task source of truth; Project v2 is the operational board. Do not create a parallel Markdown Kanban.
