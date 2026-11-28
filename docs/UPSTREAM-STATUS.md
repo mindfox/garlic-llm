@@ -86,3 +86,16 @@ No upstream comments, PRs, settings, merges or code were changed. This is an ass
 - Unprivileged container smoke test failed when Zig created `/home/runner/.cache/zig/tmp` (`AccessDenied`). Image is **not runner-ready**; no runner registered.
 - Smoke container was ephemeral (`--rm`); image remains on OMV pending cache-permission correction and repeated smoke test. Original temporary OMV command script restored.
 - This was infrastructure preflight only, not a Garlic source build, PKG build or PS4 test.
+
+
+## Profile-based integration feasibility — owner direction 2026-11-28
+
+Owner approved a fork-only experiment to reconcile #21/#24/#25 through a profile-based single Garlic application. No upstream changes or contributor-branch modifications are authorized.
+
+- PR #24 already contains whole-engine teardown/reload (`engine_unload`) for model switching. It releases the direct-memory block and model/speech allocations together; it is not an independent speech-unload implementation.
+- Parakeet allocates GPU scratch from the engine's shared bump allocator and may use flexible system memory for weights. Chatterbox borrows Parakeet scratch and part of the LLM context. Speech-only unload therefore needs explicit ownership/teardown and a safe allocator strategy.
+- PR #25's 32K context must be verified against actual shader compile-time dimensions, cache layout and allocator size; no 32K acceptance is inferred from its PR description or author-reported needle test.
+- PR #21's own cluster documentation says it has not run on PS4 hardware; its first device gate is a two-console 9B equivalence test. Cluster head/worker is a boot execution role, not just a runtime checkbox.
+- Start with startup-selected profiles on a single integrated branch; later investigate live profile switching and PS4 dynamic module loading (SPRX). Dynamic modules remain an explicit to-do, not a prerequisite.
+- Proposed integration order: baseline -> PR #24 base -> voice/max-context startup profiles -> selectively port PR #25 context/model changes -> selectively port PR #21 cluster hooks -> live profile switching / SPRX experiment.
+- No Garlic source implementation or real PS4 profile test has been completed yet. Current builder image still needs its Zig cache permission fixed and a real application build run.
