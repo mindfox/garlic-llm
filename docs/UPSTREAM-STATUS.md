@@ -25,3 +25,12 @@ An OpenAI-compatible STT transcription endpoint is not listed in stable v1.20 or
 - Upstream contribution PRs opened by Mindfox: none.
 - Runner: `garlic-llm-ci-01` not yet registered/online.
 - No Garlic application source changes accepted or claimed.
+
+## Runner/build bootstrap status — 2026-11-28
+
+- OMV runner-control preflight confirmed `mindfox` identity, repo-admin permission and repository-scoped registration-token API availability; the Garlic repo has zero registered runners.
+- The dedicated runner container and state directory did not exist at preflight.
+- The isolated Docker image build succeeded and produced local image `sha256:c5fd734b2533beeb8ab2b2d5c343a82f87d5a70e154b7f3b38503649f9d6fe17` (~2.35 GB). Runner v2.338.2, OpenOrbis v0.5.4 SHA-256 and Zig v0.17.1 signature verification succeeded.
+- The unprivileged container smoke test then failed when Zig tried to create `/home/runner/.cache/zig/tmp` (`AccessDenied`). Therefore the image is **not accepted as runner-ready** and no runner was registered.
+- The ephemeral smoke container used `--rm`; the image remains on OMV pending a cache-directory permissions correction and a repeated smoke test. The temporary OMV command script was restored to its original content.
+- This is infrastructure preflight only. It is not a Garlic source build, PKG build, PS4 launch test or application acceptance.
