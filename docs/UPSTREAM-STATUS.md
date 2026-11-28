@@ -34,3 +34,6 @@ An OpenAI-compatible STT transcription endpoint is not listed in stable v1.20 or
 - The unprivileged container smoke test then failed when Zig tried to create `/home/runner/.cache/zig/tmp` (`AccessDenied`). Therefore the image is **not accepted as runner-ready** and no runner was registered.
 - The ephemeral smoke container used `--rm`; the image remains on OMV pending a cache-directory permissions correction and a repeated smoke test. The temporary OMV command script was restored to its original content.
 - This is infrastructure preflight only. It is not a Garlic source build, PKG build, PS4 launch test or application acceptance.
+
+## Ongoing awareness
+An hourly read-only upstream activity watch is enabled. It covers issues, PRs/reviews/comments, Discussions if enabled, releases, commits/branches/tags and maintainer/contributor activity. The watch reports meaningful changes with links and recommended next steps; it has no write/merge/release authority. Direct upstream re-check remains mandatory before implementation and PR submission.
