@@ -162,3 +162,17 @@ See `PROJECT-PLAN.md` and `MILESTONE-REGISTER.md`. The current planned order is 
 - GitHub Issues: currently disabled on the fork.
 - GitHub Projects v2 board: not yet created; no direct Projects v2 creation action is available in the connected GitHub toolset.
 - Therefore, the management system is **proposed but not operationally provisioned**. Do not move tasks to Ready or start implementation until M0 setup is accepted.
+
+
+## Authenticated GitHub CLI fallback
+
+The owner confirms that the authenticated `gh` CLI available through the authorized CI runner is an approved execution route when the GitHub connector lacks a required operation or its access/budget limits prevent the task.
+
+Rules:
+- Prefer the GitHub connector for operations it supports reliably. Use the authorized CI runner's authenticated `gh` for missing capabilities (for example, repository settings, Projects v2 operations, runner registration, or other supported GitHub CLI actions) rather than abandoning the task or claiming the capability is unavailable.
+- Use the least-privileged existing authenticated identity and the exact repository/organization scope required. Do not expose tokens in arguments, logs, artifacts, shell history or handoffs.
+- Do not use this fallback to bypass owner-only gates, upstream maintainer authority, branch policy, strict DoR/DoD, or the serial implementation rule.
+- For every mutation, inspect current state first, make the smallest scoped change, then read back the authoritative state and verify the intended effect. Capture command (redacting secrets), target, before/after state, exit status and evidence URL/ID.
+- For long or asynchronous Actions jobs, record run/job IDs, inspect logs and wait for a terminal result before acceptance. A successful dispatch is not a successful task.
+- Do not install host dependencies or alter runner/host configuration merely to make the CLI fallback work. Use the already authorized runner environment and its existing governance.
+- Record which surface was used (connector or authenticated CLI), why the fallback was needed, and the verified result in the Issue/handoff.
