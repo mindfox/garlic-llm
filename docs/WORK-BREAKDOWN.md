@@ -1,6 +1,6 @@
 # Work breakdown structure
 
-Status: proposed execution baseline. Task identifiers below are stable planning IDs until GitHub Issues are enabled and corresponding Issue numbers are assigned. Do not create execution branches from these IDs alone; each task must pass DoR and be represented by a GitHub Issue.
+Status: proposed execution baseline. Task identifiers below are stable planning IDs. GitHub Issues are enabled; corresponding issue numbers are assigned during tracker population. Do not create execution branches from these IDs alone; each task must pass DoR and be represented by a GitHub Issue.
 
 ## M0 — Governance and project controls
 
@@ -8,7 +8,7 @@ Status: proposed execution baseline. Task identifiers below are stable planning 
 
 | Task ID | Deliverable | Dependencies | Acceptance |
 |---|---|---|---|
-| M0-T01 | Verify fork settings, permissions, project owner and current GitHub issue/project state | None | Exact repo/settings evidence; no settings changed without authorized setup procedure | **Completed** — Issues enabled and read-back true; runner identity/admin verified; Projects v2 blocked by missing OAuth `read:project` scope. [Issue #2](https://github.com/mindfox/garlic-llm/issues/2)
+| M0-T01 | Verify fork settings, permissions, project owner and current GitHub issue/project state | None | Exact repo/settings evidence; no settings changed without authorized setup procedure | **Provisioning checkpoint open** — Issues enabled, runner identity/admin verified, Projects v2 authorization resolved; remaining tracker provisioning is tracked in [Issue #2](https://github.com/mindfox/garlic-llm/issues/2)
 | M0-T02 | Enable GitHub Issues on the fork | M0-T01 | Repository API confirms `has_issues=true` | **Accepted** — verified via GitHub API after authenticated `gh` PATCH.
 | M0-T03 | Create GitHub Projects v2 board `Garlic LLM Engineering` and link fork | M0-T02 | Project URL/id, owner and linked repository verified | **Accepted** — [Project #1](https://github.com/users/mindfox/projects/1), linked repository verified.
 | M0-T04 | Configure fields, statuses, views and automation-free defaults | M0-T03 | Board schema matches PROJECT-GOVERNANCE.md; no unapproved auto-actions | **Partially complete** — four custom fields and seven Status options configured; views/default automation still need verification.
