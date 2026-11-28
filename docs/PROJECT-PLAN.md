@@ -137,3 +137,8 @@ Profiles make the **resulting product** cleaner than maintaining three permanent
 - Acceptance: strict, with mandatory milestone exit gates. Dependent milestones remain blocked until prerequisite acceptance is evidenced.
 - M0 governance/setup must be accepted before M1 or implementation begins. The fork currently has Issues disabled and the Projects v2 board has not been provisioned; this is explicitly outstanding.
 - See `PROJECT-GOVERNANCE.md`, `MILESTONE-REGISTER.md`, `QUALITY-AND-ACCEPTANCE.md`, and `HANDOFF-PROTOCOL.md` for operational rules.
+
+
+## Authenticated GitHub CLI fallback — owner reminder 2026-11-28
+
+Where the GitHub connector lacks an operation or its available access/budget is insufficient, use the already authenticated `gh` CLI through the authorized CI runner. Do not treat connector limitations as task blockers when the runner can perform the required supported operation. Follow the governance rules: least privilege, no credential exposure, read-before-write, minimal mutation, authoritative read-back and evidence recorded in the Issue/handoff. This does not bypass any owner gate, upstream maintainer authority, serial branch control or strict acceptance criteria.
