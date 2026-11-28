@@ -28,3 +28,9 @@ This fork exists to contribute back to [leonardo-alegria/garlic-llm](https://git
 
 ## Runtime constraints
 Garlic remains a foreground PS4 app. Headless operation is out of scope. Tool calls are proposals for an external trusted client to execute. LLM/STT/TTS share PS4 GPU/context resources and must not be described as independent concurrent services.
+
+## Continuous upstream awareness
+
+The project uses the **Garlic LLM Upstream Watch** recurring read-only monitor. It reviews issues, PRs and reviews, issue/review comments, Discussions where enabled, releases, relevant commits/branches/tags, and meaningful maintainer/contributor activity. It reports meaningful changes with source links and recommended next steps; it never comments, merges, changes settings, pushes code or releases automatically.
+
+Even with monitoring enabled, agents must re-check upstream at the start of a substantive task and immediately before implementation/PR submission. Monitoring is a warning system, not a replacement for exact synchronization and reading current diffs.
