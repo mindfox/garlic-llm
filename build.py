@@ -29,7 +29,7 @@ PS4_IP = os.environ.get("PS4_IP", "")
 FTP_PORT = int(os.environ.get("PS4_FTP_PORT") or 2121)
 
 CFLAGS = ["-target", "x86_64-freebsd-none", "-march=btver2", "-O2", "-fPIC", "-funwind-tables",
-          "-fno-stack-protector", "-fshort-wchar", "-D_WCHAR_T_DECLARED", "-nostdinc", "-isystem", str(OO / "include"), "-Wall", "-c"]
+          "-fno-stack-protector", "-fshort-wchar", "-D_WCHAR_T_DECLARED", "-include", "stddef.h", "-nostdinc", "-isystem", str(OO / "include"), "-Wall", "-c"]
 
 
 ENV = dict(os.environ, DOTNET_ROLL_FORWARD="Major", OO_PS4_TOOLCHAIN=str(OO),
