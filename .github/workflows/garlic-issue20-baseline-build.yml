@@ -1,0 +1,57 @@
+name: Garlic LLM Issue 20 baseline PS4 package build
+
+on:
+  push:
+    branches:
+      - chatgpt/garlic-ci-runner-bootstrap
+    paths:
+      - .github/discovery-triggers/garlic-issue20-baseline.trigger
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: garlic-issue20-baseline
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'mindfox/garlic-llm'
+    runs-on: [self-hosted, Linux, X64, garlic-llm, ps4-homebrew, openorbis]
+    timeout-minutes: 90
+    steps:
+      - name: Record verified runner and source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "runner=$RUNNER_NAME host=$(hostname) sha=$GITHUB_SHA event=$GITHUB_EVENT_NAME"
+          test "$RUNNER_NAME" = "garlic-llm-ci-01"
+          test "$GITHUB_REF_NAME" = "chatgpt/garlic-ci-runner-bootstrap"
+          test -x /opt/garlic-toolchain/zig/zig
+          test -x /opt/garlic-toolchain/OpenOrbis/PS4Toolchain/bin/linux/PkgTool.Core
+      - name: Checkout trusted branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - name: Compile and generate baseline v1.21 package
+        shell: bash
+        env:
+          GARLIC_TOOLCHAIN: /opt/garlic-toolchain
+        run: |
+          set -euo pipefail
+          python3 build_chat.py
+          pkg=build/chat/IV0000-PSAI00001_00-PS4LOCALAICHAT01.pkg
+          test -s "$pkg"
+          sha256sum "$pkg" | tee build/chat/package.sha256
+          stat -c 'package=%n bytes=%s' "$pkg"
+      - name: Upload package and SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: garlic-llm-1.21-baseline-fpkg
+          path: |
+            build/chat/IV0000-PSAI00001_00-PS4LOCALAICHAT01.pkg
+            build/chat/package.sha256
+          if-no-files-found: error
+          retention-days: 7
