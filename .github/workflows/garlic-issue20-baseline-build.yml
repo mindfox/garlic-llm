@@ -35,6 +35,24 @@ jobs:
         with:
           persist-credentials: false
           submodules: recursive
+      - name: Fetch and verify upstream omitted third-party QR dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p third_party/sdefl third_party/qrcodegen
+          curl --fail --silent --show-error --location --retry 3 \
+            -o third_party/sdefl/sdefl.h \
+            https://raw.githubusercontent.com/vurtun/lib/5a3f3aba052e63ffae8eb0214c6bb8ffffedea3c/sdefl.h
+          curl --fail --silent --show-error --location --retry 3 \
+            -o third_party/qrcodegen/qrcodegen.h \
+            https://raw.githubusercontent.com/nayuki/QR-Code-generator/9a217d443937f60cc56c1458c39a211d7f2d3af5/c/qrcodegen.h
+          curl --fail --silent --show-error --location --retry 3 \
+            -o third_party/qrcodegen/qrcodegen.c \
+            https://raw.githubusercontent.com/nayuki/QR-Code-generator/9a217d443937f60cc56c1458c39a211d7f2d3af5/c/qrcodegen.c
+          test "$(git hash-object third_party/sdefl/sdefl.h)" = 5d5bcd0d37943bc76d27903b68fbd6df5323c1dd
+          test "$(git hash-object third_party/qrcodegen/qrcodegen.h)" = 3ed1b4e84a514272be257aebb0c8162c69571da9
+          test "$(git hash-object third_party/qrcodegen/qrcodegen.c)" = 34f1002501fa2bcb0a054f4311795b8cbb977f5b
+          echo "PINNED_THIRD_PARTY_SOURCE_VERIFIED"
       - name: Compile and generate baseline v1.21 package
         shell: bash
         env:
