@@ -39,8 +39,11 @@ jobs:
         shell: bash
         env:
           GARLIC_TOOLCHAIN: /opt/garlic-toolchain
+          ZIG_GLOBAL_CACHE_DIR: ${{ runner.temp }}/garlic-zig-cache
+          ZIG_LOCAL_CACHE_DIR: ${{ runner.temp }}/garlic-zig-local-cache
         run: |
           set -euo pipefail
+          mkdir -p "$ZIG_GLOBAL_CACHE_DIR" "$ZIG_LOCAL_CACHE_DIR"
           python3 build_chat.py
           pkg=build/chat/IV0000-PSAI00001_00-PS4LOCALAICHAT01.pkg
           test -s "$pkg"
