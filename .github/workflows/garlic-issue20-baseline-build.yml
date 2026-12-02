@@ -53,12 +53,28 @@ jobs:
           test "$(git hash-object third_party/qrcodegen/qrcodegen.h)" = 3ed1b4e84a514272be257aebb0c8162c69571da9
           test "$(git hash-object third_party/qrcodegen/qrcodegen.c)" = 34f1002501fa2bcb0a054f4311795b8cbb977f5b
           echo "PINNED_THIRD_PARTY_SOURCE_VERIFIED"
+      - name: Supply verified legacy OpenSSL 1.1 for OpenOrbis PkgTool only
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          archive="$RUNNER_TEMP/debian-libssl11.deb"
+          dest="$RUNNER_TEMP/openssl11"
+          curl --fail --silent --show-error --location --retry 3 \
+            -o "$archive" \
+            'https://archive.debian.org/debian-archive/debian-security/pool/updates/main/o/openssl/libssl1.1_1.1.1w-0+deb11u8_amd64.deb'
+          echo 'dcc68a543de6cb955a57077b66dcdb15f61d1e31e072f2c6cc4082c37da1b00d  '"$archive" | sha256sum -c -
+          mkdir -p "$dest"
+          dpkg-deb -x "$archive" "$dest"
+          test -f "$dest/usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+          test -f "$dest/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1"
+          echo "PINNED_OPENSSL11_RUNTIME_VERIFIED"
       - name: Compile and generate baseline v1.21 package
         shell: bash
         env:
           GARLIC_TOOLCHAIN: /opt/garlic-toolchain
           ZIG_GLOBAL_CACHE_DIR: ${{ runner.temp }}/garlic-zig-cache
           ZIG_LOCAL_CACHE_DIR: ${{ runner.temp }}/garlic-zig-local-cache
+          LD_LIBRARY_PATH: ${{ runner.temp }}/openssl11/usr/lib/x86_64-linux-gnu
         run: |
           set -euo pipefail
           mkdir -p "$ZIG_GLOBAL_CACHE_DIR" "$ZIG_LOCAL_CACHE_DIR"
